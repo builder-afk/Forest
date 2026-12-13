@@ -1,0 +1,8 @@
+FROM node:20-alpine
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev
+# Run `npm run build` first: it creates server/catalog.generated.mjs
+COPY server ./server
+EXPOSE 3001
+CMD ["node", "server/index.mjs"]
